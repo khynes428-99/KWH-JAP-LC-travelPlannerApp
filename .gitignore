@@ -3,7 +3,7 @@
 out/
 bin/
 
-accounts.properties
-accounts.properties.tmp
+data/accounts.csv
+data/accounts.csv.tmp
 
 .vscode/

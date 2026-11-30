@@ -1,15 +1,14 @@
 
+import java.io.*;
+import java.nio.file.*;
 import java.security.MessageDigest;
 import java.security.SecureRandom;
 import java.util.Arrays;
+import java.util.Base64;
 import java.util.HashMap;
+import java.util.Locale;
 import javax.crypto.SecretKeyFactory;
 import javax.crypto.spec.PBEKeySpec;
-import java.io.*;
-import java.nio.file.*;
-import java.util.Base64;
-import java.util.Properties;
-import java.util.Locale;
 
 public class accountcreation {
 
@@ -19,7 +18,7 @@ public class accountcreation {
     private SecureRandom random = new SecureRandom();
 
     private static final Path ACCOUNT_FILE =
-    Path.of("accounts.properties");
+    Path.of("data", "accounts.csv");
 
 public accountcreation() {
     loadAccounts();
@@ -27,6 +26,10 @@ public accountcreation() {
 
 private String cleanUsername(String username) {
     return username.trim().toLowerCase(Locale.ROOT);
+}
+
+private boolean isValidUsername(String username) {
+    return username.matches("[a-zA-Z0-9_-]+");
 }
 
     // store user information
@@ -60,6 +63,9 @@ private String cleanUsername(String username) {
         }
 
         username = username.trim().toLowerCase(java.util.Locale.ROOT);
+        if (!isValidUsername(username)) {
+    return "Username can only contain letters, numbers, underscores and hyphens";
+}
 
         if (accounts.containsKey(username)) {
             return "Username already exists";
@@ -129,6 +135,10 @@ return "Account created successfully!";
     // Blank fields mean keep the existing information
     String chosenName = newUsername.isBlank()
         ? oldName : cleanUsername(newUsername);
+
+if (!isValidUsername(chosenName)) {
+    return "Username can only contain letters, numbers, underscores and hyphens";
+}
 
     boolean passwordChanged = newPassword.length > 0;
 
@@ -213,26 +223,32 @@ public String deleteAccount(String username, char[] password) {
         }
     }
 
-
 private void saveAccounts() throws IOException {
 
-    Properties saved = new Properties();
+    
+    Files.createDirectories(ACCOUNT_FILE.getParent());
 
-    for (Account account : accounts.values()) {
+    Path temporaryFile =
+        ACCOUNT_FILE.resolveSibling("accounts.csv.tmp");
 
-        String salt = Base64.getEncoder()
-            .encodeToString(account.salt);
+    try (BufferedWriter writer = Files.newBufferedWriter(temporaryFile)) {
 
-        String hash = Base64.getEncoder()
-            .encodeToString(account.passwordHash);
+        
+        writer.write("username,passwordHash,salt");
+        writer.newLine();
 
-        saved.setProperty(account.username, salt + ":" + hash);
-    }
+        
+        for (Account account : accounts.values()) {
 
-    Path temporaryFile = Path.of("accounts.properties.tmp");
+            String salt = Base64.getEncoder()
+                .encodeToString(account.salt);
 
-    try (OutputStream output = Files.newOutputStream(temporaryFile)) {
-        saved.store(output, "Travel Planner accounts");
+            String hash = Base64.getEncoder()
+                .encodeToString(account.passwordHash);
+
+            writer.write(account.username + "," + hash + "," + salt);
+            writer.newLine();
+        }
     }
 
     Files.move(
@@ -244,27 +260,33 @@ private void saveAccounts() throws IOException {
 
 private void loadAccounts() {
 
+    
     if (Files.notExists(ACCOUNT_FILE)) {
         return;
     }
 
-    Properties saved = new Properties();
+    try (BufferedReader reader = Files.newBufferedReader(ACCOUNT_FILE)) {
 
-    try (InputStream input = Files.newInputStream(ACCOUNT_FILE)) {
+        
+        reader.readLine();
 
-        saved.load(input);
+        String line;
 
-        for (String username : saved.stringPropertyNames()) {
+        
+        while ((line = reader.readLine()) != null) {
 
-            String[] values = saved.getProperty(username).split(":", 2);
+            String[] values = line.split(",", -1);
 
-            if (values.length != 2) {
+            if (values.length != 3) {
                 throw new IOException("Invalid account record");
             }
 
-            byte[] salt = Base64.getDecoder().decode(values[0]);
-            byte[] hash = Base64.getDecoder().decode(values[1]);
+            String username = values[0];
 
+            byte[] hash = Base64.getDecoder().decode(values[1]);
+            byte[] salt = Base64.getDecoder().decode(values[2]);
+
+            
             accounts.put(username, new Account(username, hash, salt));
         }
 
