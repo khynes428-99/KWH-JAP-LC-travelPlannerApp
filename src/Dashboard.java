@@ -53,7 +53,7 @@ public class Dashboard {
     });
 
         flightButton.addActionListener(e -> {
-            JOptionPane.showMessageDialog(frame, "flights button hit");
+            FindFlights.showFlights();
 
     });
 
