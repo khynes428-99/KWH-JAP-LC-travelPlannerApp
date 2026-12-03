@@ -11,6 +11,8 @@ public class travelplanner {
     private static final Color HOVER_BLUE = new Color(145, 200, 222);
     private static final Color BORDER_BLUE = new Color(180, 205, 220);
     private static final Color DARK_TEXT = new Color(30, 55, 80);
+    // Specifically for the "Account created successfully" message, which is green.
+    private static final Color SUCCESS_GREEN = new Color(0, 128, 0);
  
     public static void main(String[] args) {
         accountcreation accounts = new accountcreation();
@@ -52,6 +54,8 @@ public class travelplanner {
         subtitleLabel.setForeground(Color.GRAY);
  
         // Text fields with placeholder text
+        // These are kinda gross, but I don't know if there is a better way to do this.
+        // Override and Super back to haunt us from last year.
         JTextField usernameField = new JTextField(22) {
             @Override
             protected void paintComponent(Graphics g) {
@@ -79,7 +83,8 @@ public class travelplanner {
         JLabel usernameError = createErrorLabel();
         JLabel passwordError = createErrorLabel();
  
-        // Buttons side by side
+        // GRIDS!
+        // They keep the buttons and stuff aligned so it looks normal.
         JPanel buttonPanel = new JPanel(new GridLayout(1, 2, 12, 0));
         buttonPanel.setOpaque(false);
  
@@ -133,6 +138,9 @@ public class travelplanner {
             } else {
                 // I hate this. Everyone hates this. I know a grand total of 0 people who like this.
                 // But, we can't just give out usernames, even if we hash the passwords
+                // Set it to red so it never shows as green after a successful account creation
+                // Why was this an issue? I don't know. But it was. And now it is fixed.
+                passwordError.setForeground(Color.RED);
                 passwordError.setText("Incorrect username or password");
             }
         });
@@ -153,14 +161,14 @@ public class travelplanner {
             Please enter your username
             etc.
             */
-           // Under the username and password fields, so we just clear them.
+           // Under the username and password fields, so we just clear them out before checking for new errors.
             usernameError.setText(" ");
             passwordError.setText(" ");
+            passwordError.setForeground(Color.RED);
  
             String username = usernameField.getText();
             char[] password = passwordField.getPassword();
  
-            // NEW: show red text under any missing field and stop here
             if (username.trim().isEmpty() || password.length == 0) {
  
                 if (username.trim().isEmpty()) {
@@ -176,12 +184,20 @@ public class travelplanner {
             }
  
             String result = accounts.createAccount(username, password);
- 
-            // CHANGED: old pop-up commented out
-            // JOptionPane.showMessageDialog(frame, result);
- 
-            // NEW: show the result inside the window instead
-            passwordError.setText(result);
+            java.util.Arrays.fill(password, '\0');
+            // When your account is created make it greener than these comments.
+            if (result.equals("Account created successfully!")) {
+                // My green text...
+                passwordError.setForeground(SUCCESS_GREEN);
+                passwordError.setText(result);
+            } else if (result.startsWith("Username")) {
+                usernameError.setText(result);
+
+            } else {
+                // If the account creation failed for any other reason, show it in red text
+                // Prints the error message in red text under the password field
+                passwordError.setText(result);
+            }
         });
  
         buttonPanel.add(loginButton);
@@ -275,4 +291,4 @@ public class travelplanner {
 // Yes, you now have an emoji in your IDE. 
 // This should still work if I forgot to commit the logo. Anything in a 1:1 ratio will work
 // just name it logo.png
-// I tried to commit this on the wrong account previously. I am going to scream. 
+// "It works on my system"
