@@ -17,8 +17,6 @@ Some key features of this software include:
 
 # Technologies Used
 - Java
-- Android Studio
-- C
 
 # Scrum Process
 - GitHub Issues
