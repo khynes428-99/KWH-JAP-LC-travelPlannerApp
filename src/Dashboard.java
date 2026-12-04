@@ -70,7 +70,7 @@ public class Dashboard {
 
     });
         findTransportationButton.addActionListener(e -> {
-            JOptionPane.showMessageDialog(frame, "You did it you hit the button you hit yipeee");
+            FindTransportation.showTransportation();
 
     });
 
