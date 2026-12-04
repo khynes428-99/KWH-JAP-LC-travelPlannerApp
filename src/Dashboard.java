@@ -24,7 +24,7 @@ public class Dashboard {
         header.add (title, BorderLayout.WEST);
 
             
-        JPanel buttonPanel = new JPanel(new GridLayout(2, 2, 15, 15));
+        JPanel buttonPanel = new JPanel(new GridLayout(3, 2, 15, 15));
 
         buttonPanel.setBorder(
             BorderFactory.createEmptyBorder(20, 30, 20, 30)
@@ -34,6 +34,8 @@ public class Dashboard {
         JButton  hotelButton = new JButton("Find Hotels");
         JButton  flightButton = new JButton("Find Flights");
         JButton  viewItineraryButton = new JButton("View Itenerary");
+        JButton  findEventsButton = new JButton("Find Nearby Events");
+        JButton  findTransportationButton = new JButton("Find Transportation");
 
         Font buttonFont = new Font("Arial", Font.BOLD, 18);
 
@@ -41,6 +43,8 @@ public class Dashboard {
         hotelButton.setFont(buttonFont);
         flightButton.setFont(buttonFont);
         viewItineraryButton.setFont(buttonFont);
+        findEventsButton.setFont(buttonFont);
+        findTransportationButton.setFont(buttonFont);
 
         itineraryButton.addActionListener(e -> {
             JOptionPane.showMessageDialog(frame, "iternerary button hit");
@@ -61,11 +65,21 @@ public class Dashboard {
             JOptionPane.showMessageDialog(frame, "View button hit");
 
     });
+        findEventsButton.addActionListener(e -> {
+            JOptionPane.showMessageDialog(frame, "event button hit");
+
+    });
+        findTransportationButton.addActionListener(e -> {
+            JOptionPane.showMessageDialog(frame, "You did it you hit the button you hit yipeee");
+
+    });
 
     buttonPanel.add(itineraryButton);
     buttonPanel.add(hotelButton);
     buttonPanel.add(flightButton);
     buttonPanel.add(viewItineraryButton);
+    buttonPanel.add(findEventsButton);
+    buttonPanel.add(findTransportationButton);
     
      
     JPanel accountPanel = new JPanel();
