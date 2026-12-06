@@ -1,0 +1,9 @@
+id,provider,type,location,price,priceUnit
+1,Toronto Transit,Bus,Toronto,3.50,per person
+2,Airport Taxi,Taxi,Toronto,55.00,per ride
+3,Enterprise,Car Rental,Toronto,65.00,per day
+4,UP Express,Train,Toronto,12.50,per person
+5,Metrobus,Bus,St. John's,2.50,per person
+6,City Taxi,Taxi,St. John's,30.00,per ride
+7,Enterprise,Car Rental,St. John's,75.00,per day
+8,Airport Shuttle,Shuttle,St. John's,20.00,per person
