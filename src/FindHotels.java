@@ -95,13 +95,6 @@ public class FindHotels {
                 return;
             }
 
-            JOptionPane.showMessageDialog(
-                    frame,
-                    "Hotel Search Details:\n\n" +
-                            "Destination: " + destination +
-                            "\nCheck-in: " + checkIn +
-                            "\nCheck-out: " + checkOut +
-                            "\nGuests: " + guests ++);
         });
         searchButton.addActionListener(e -> {
 
@@ -153,7 +146,6 @@ public class FindHotels {
             }
         });
 
-        // Add components
 // Add components
 frame.add(header, BorderLayout.NORTH);
 frame.add(searchPanel, BorderLayout.WEST);

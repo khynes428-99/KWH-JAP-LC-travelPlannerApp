@@ -66,7 +66,7 @@ public class Dashboard {
 
     });
         findEventsButton.addActionListener(e -> {
-            JOptionPane.showMessageDialog(frame, "event button hit");
+            FindEvents.showEvents();
 
     });
         findTransportationButton.addActionListener(e -> {

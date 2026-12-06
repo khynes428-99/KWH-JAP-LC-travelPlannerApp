@@ -69,19 +69,7 @@ public class Hotel {
         return hotels;
     }
 
-    // CREATE: Add a hotel to CSV
-    public static void addHotel(Hotel hotel) {
-        try (BufferedWriter writer = new BufferedWriter(new FileWriter(FILE_PATH, true))) {
-            writer.write(hotel.id + "," + hotel.name + "," + hotel.location + "," 
-                    + hotel.price + "," + hotel.rating);
-            writer.newLine();
 
-            System.out.println("Hotel added successfully!");
-
-        } catch (IOException e) {
-            System.out.println("Error adding hotel: " + e.getMessage());
-        }
-    }
 
     // UPDATE: Update an existing hotel
     public static void updateHotel(Hotel updatedHotel) {
