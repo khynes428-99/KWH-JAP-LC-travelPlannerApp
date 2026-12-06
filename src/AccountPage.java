@@ -28,7 +28,7 @@ public class AccountPage {
         JButton updateButton = new JButton("Update Account");
         JButton deleteButton = new JButton("Delete Account");
         JButton logoutButton = new JButton("Log Out");
-        JButton backButton = new JButton("Back to Dashboard");
+        JButton backButton = new JButton("Exit");
 
         
         buttonPanel.add(updateButton);
@@ -88,7 +88,7 @@ updateButton.addActionListener(e -> {
 
         
         if (result.equals("Account updated successfully!")) {
-
+            Dashboard.closeDashboard();
             frame.dispose();
             travelplanner.showLogin(accounts);
         }
@@ -144,6 +144,7 @@ deleteButton.addActionListener(e -> {
 
         
             if (result.equals("Account deleted successfully!")) {
+                Dashboard.closeDashboard();
                 frame.dispose();
                 travelplanner.showLogin(accounts);
             }
@@ -155,6 +156,7 @@ deleteButton.addActionListener(e -> {
 
         
         logoutButton.addActionListener(e -> {
+            Dashboard.closeDashboard();
             frame.dispose();
             travelplanner.showLogin(accounts);
         });
@@ -162,7 +164,6 @@ deleteButton.addActionListener(e -> {
         
         backButton.addActionListener(e -> {
             frame.dispose();
-            Dashboard.showDashboard(accounts, username);
         });
 
         
