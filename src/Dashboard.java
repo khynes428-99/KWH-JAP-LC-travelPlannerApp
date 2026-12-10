@@ -63,7 +63,7 @@ public class Dashboard {
         JButton  accountButton = new JButton("Account");
  
         itineraryButton.addActionListener(e -> {
-            JOptionPane.showMessageDialog(frame, "iternerary button hit");
+            CreateItinerary.showCreateItinerary(frame, username);
         });
  
         viewItineraryButton.addActionListener(e -> {
@@ -79,9 +79,7 @@ public class Dashboard {
         });
         
         findEvents.addActionListener(e -> {
-            // FindEvents.showEvents();
-            // ^ This is here for when the events page is ready
-            JOptionPane.showMessageDialog(frame, "Button Hit");
+            FindEvents.showEvents();
         });
 
         findTransportation.addActionListener(e -> {
