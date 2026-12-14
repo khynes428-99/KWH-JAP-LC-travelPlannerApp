@@ -67,7 +67,7 @@ public class Dashboard {
         });
  
         viewItineraryButton.addActionListener(e -> {
-            JOptionPane.showMessageDialog(frame, "View button hit");
+            ViewItinerary.showItineraries(frame, username);
         });
  
         hotelButton.addActionListener(e -> {
