@@ -27,19 +27,74 @@ Some key features of this software include:
 - Sprint Retrospectives
 
 # Repository Structure
-- /docs       Scrum documents
-
-<pre>
-CarPoolManager/
-│
+KWH-JAP-LC-travelPlannerApp/
 ├── README.md
 ├── .gitignore
+├── accounts.properties
+├── logo.png
+├── TravelPlannerActivityDiagram.drawio
+│
+├── src/
+│   ├── AccountPage.java
+│   ├── CreateItinerary.java
+│   ├── Dashboard.java
+│   ├── Events.java
+│   ├── FindEvents.java
+│   ├── FindFlights.java
+│   ├── FindHotels.java
+│   ├── FindTransportation.java
+│   ├── Flight.java
+│   ├── Hotel.java
+│   ├── Itinerary.java
+│   ├── ModifyItinerary.java
+│   ├── ViewItinerary.java
+│   ├── accountcreation.java
+│   ├── transportation.java
+│   └── travelplanner.java
+│
+├── data/
+│   ├── accounts.csv
+│   ├── events.csv
+│   ├── flights.csv
+│   ├── hotels.csv
+│   └── transportation.csv
 │
 ├── docs/
+│   ├── ActivityDiagram.xml
+│   ├── ProductBacklog.md
 │   ├── ProductVision.md
+│   ├── RequirementsSpecification.md
 │   ├── RiskRoster.md
-│   ├── AgileSRS.md
-│   └── ProductBacklog.md
-
-
-</pre>
+│   ├── UseCase.html
+│   ├── UseCaseBackup.xml
+│   └── UserStories/
+│       └── UserStories.md
+│
+├── Iteration1/
+│   ├── Dashboard.java
+│   ├── accountcreation.java
+│   └── travelplanner.java
+│
+├── Iteration2/
+│   ├── AccountPage.java
+│   ├── Dashboard.java
+│   ├── FindHotels.java
+│   ├── Hotel.java
+│   ├── accountcreation.java
+│   ├── empty
+│   └── travelplanner.java
+│
+├── Sprint1/
+│   ├── Retrospective.md
+│   ├── Sprint 1 Review.md
+│   └── planning.md
+│
+├── Sprint2/
+│   ├── Retrospective.md
+│   ├── Sprint2Planning.md
+│   └── Sprint2Review.md
+│
+└── Sprint3/
+    ├── Planning.md
+    ├── Retrospective.md
+    └── Sprint3Review.md
