@@ -36,6 +36,13 @@ public class CreateItinerary {
         title.setFont(new Font("SansSerif", Font.BOLD, 26));
         title.setForeground(new Color(30, 55, 80));
         header.add(title, BorderLayout.WEST);
+        
+            // Logo next to the title, same as the dashboard
+                ImageIcon originalLogo = new ImageIcon("logo.png");
+        Image scaledLogo = originalLogo.getImage()
+            .getScaledInstance(48, 48, Image.SCALE_SMOOTH);
+        title.setIcon(new ImageIcon(scaledLogo));
+        title.setIconTextGap(12);
 
         JTextField destinationField = new JTextField(20);
         JButton searchButton = new JButton("Search Destination");
@@ -231,7 +238,7 @@ public class CreateItinerary {
     }
 
     private static boolean matches(String location, String destination) {
-        return location.toLowerCase(Locale.ROOT).contains(destination.toLowerCase(Locale.ROOT));
+        return location.trim().equalsIgnoreCase(destination.trim());
     }
 
     private static void reset(JComboBox<Option> box) {
