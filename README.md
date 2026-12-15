@@ -27,6 +27,7 @@ Some key features of this software include:
 - Sprint Retrospectives
 
 # Repository Structure
+
 KWH-JAP-LC-travelPlannerApp/
 ├── README.md
 ├── .gitignore
@@ -98,3 +99,5 @@ KWH-JAP-LC-travelPlannerApp/
     ├── Planning.md
     ├── Retrospective.md
     └── Sprint3Review.md
+```
+
