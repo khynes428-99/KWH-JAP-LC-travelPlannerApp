@@ -1,10 +1,18 @@
-
 import java.awt.*;
 import java.io.IOException;
 import java.util.Locale;
 import javax.swing.*;
+import javax.swing.plaf.basic.BasicButtonUI;
 
 public class ModifyItinerary {
+
+    // Same theme colors as travelplanner.java and Dashboard.java
+    // Pretend there is a funny comment here
+    private static final Color BACKGROUND = new Color(244, 249, 253);
+    private static final Color LIGHT_BLUE = new Color(173, 216, 230);
+    private static final Color HOVER_BLUE = new Color(145, 200, 222);
+    private static final Color BORDER_BLUE = new Color(180, 205, 220);
+    private static final Color DARK_TEXT = new Color(30, 55, 80);
 
     private static class Option {
         String key;
@@ -23,30 +31,41 @@ public class ModifyItinerary {
         }
     }
 
-    public static void showModifyItinerary(JFrame parent,
-                                           String username,
-                                           Itinerary existing) {
+    public static void showModifyItinerary(JFrame parent, String username, Itinerary existing) {
 
-        
         JDialog frame = new JDialog(parent, "Modify Itinerary", true);
         frame.setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
         frame.setSize(750, 500);
         frame.setLocationRelativeTo(parent);
         frame.setLayout(new BorderLayout(10, 10));
+        frame.getContentPane().setBackground(BACKGROUND);
 
         // Title
         JLabel title = new JLabel("Modify Your Itinerary");
-        title.setFont(new Font("SansSerif", Font.BOLD, 24));
-        title.setBorder(BorderFactory.createEmptyBorder(15, 15, 5, 15));
+        title.setFont(new Font("SansSerif", Font.BOLD, 28));
+        title.setForeground(DARK_TEXT);
+
+        // Light blue header with the logo, same as the dashboard
+        title.setOpaque(true);
+        title.setBackground(LIGHT_BLUE);
+        title.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
+
+        ImageIcon originalLogo = new ImageIcon("logo.png");
+        Image scaledLogo = originalLogo.getImage()
+            .getScaledInstance(48, 48, Image.SCALE_SMOOTH);
+        title.setIcon(new ImageIcon(scaledLogo));
+        title.setIconTextGap(12);
 
         // Destination
         JTextField destinationField =
                 new JTextField(existing.getDestination(), 20);
+        styleField(destinationField);
 
         JButton searchButton = new JButton("Search Destination");
+        styleButton(searchButton, LIGHT_BLUE, HOVER_BLUE, DARK_TEXT);
 
         JPanel searchPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
-        searchPanel.add(new JLabel("Destination:"));
+        searchPanel.add(styleLabel(new JLabel("Destination:")));
         searchPanel.add(destinationField);
         searchPanel.add(searchButton);
 
@@ -76,29 +95,31 @@ public class ModifyItinerary {
         optionsPanel.setBorder(
                 BorderFactory.createEmptyBorder(15, 20, 15, 20));
 
-        optionsPanel.add(new JLabel("Flight:"));
+        optionsPanel.add(styleLabel(new JLabel("Flight:")));
         optionsPanel.add(flightBox);
 
-        optionsPanel.add(new JLabel("Hotel:"));
+        optionsPanel.add(styleLabel(new JLabel("Hotel:")));
         optionsPanel.add(hotelBox);
 
-        optionsPanel.add(new JLabel("Hotel nights:"));
+        optionsPanel.add(styleLabel(new JLabel("Hotel nights:")));
         optionsPanel.add(nightsSpinner);
 
-        optionsPanel.add(new JLabel("Transportation:"));
+        optionsPanel.add(styleLabel(new JLabel("Transportation:")));
         optionsPanel.add(transportBox);
 
-        optionsPanel.add(new JLabel("Transportation units:"));
+        optionsPanel.add(styleLabel(new JLabel("Transportation units:")));
         optionsPanel.add(unitsSpinner);
 
-        optionsPanel.add(new JLabel("Event:"));
+        optionsPanel.add(styleLabel(new JLabel("Event:")));
         optionsPanel.add(eventBox);
 
         // Total and save
         JLabel totalLabel = new JLabel("Estimated Total: $0.00");
         totalLabel.setFont(new Font("SansSerif", Font.BOLD, 18));
+        totalLabel.setForeground(DARK_TEXT);
 
         JButton saveButton = new JButton("Save Changes");
+        styleButton(saveButton, LIGHT_BLUE, HOVER_BLUE, DARK_TEXT);
         Runnable updateTotal = () -> {
 
     double total = selectedPrice(flightBox)
@@ -126,6 +147,12 @@ unitsSpinner.addChangeListener(e -> updateTotal.run());
         JPanel centerPanel = new JPanel(new BorderLayout());
         centerPanel.add(searchPanel, BorderLayout.NORTH);
         centerPanel.add(optionsPanel, BorderLayout.CENTER);
+
+        // See-through panels, so the background color shows
+        searchPanel.setOpaque(false);
+        optionsPanel.setOpaque(false);
+        bottomPanel.setOpaque(false);
+        centerPanel.setOpaque(false);
 
         frame.add(title, BorderLayout.NORTH);
         frame.add(centerPanel, BorderLayout.CENTER);
@@ -329,5 +356,37 @@ private static double selectedPrice(JComboBox<Option> box) {
     Option option = (Option) box.getSelectedItem();
     return option == null ? 0.0 : option.price;
 }
-}
 
+    // Same button style as the other windows, with its own colors
+    private static void styleButton(JButton button, Color normal,
+                                    Color hover, Color text) {
+        button.setUI(new BasicButtonUI());
+        button.setBackground(normal);
+        button.setForeground(text);
+        button.setFont(new Font("SansSerif", Font.BOLD, 14));
+        button.setOpaque(true);
+        button.setBorder(BorderFactory.createEmptyBorder(12, 24, 12, 24));
+        button.setCursor(new Cursor(Cursor.HAND_CURSOR));
+
+        button.getModel().addChangeListener(e -> button.setBackground(
+            button.getModel().isRollover() ? hover : normal
+        ));
+    }
+
+    // Same text field style as the login page
+    private static void styleField(JTextField field) {
+        field.setFont(new Font("SansSerif", Font.PLAIN, 14));
+        field.setForeground(DARK_TEXT);
+        field.setBorder(BorderFactory.createCompoundBorder(
+            BorderFactory.createLineBorder(BORDER_BLUE),
+            BorderFactory.createEmptyBorder(6, 8, 6, 8)
+        ));
+    }
+
+    // Dark blue text for the form labels
+    private static JLabel styleLabel(JLabel label) {
+        label.setFont(new Font("SansSerif", Font.PLAIN, 14));
+        label.setForeground(DARK_TEXT);
+        return label;
+    }
+}
