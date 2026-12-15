@@ -16,6 +16,7 @@ public class Dashboard {
     // Closes the dashboard, e.g. when the user logs out
     public static void closeDashboard() {
         if (dashboardFrame != null) {
+         // Dispose instead of closing everything
         dashboardFrame.dispose();
         dashboardFrame = null;
     }
@@ -49,6 +50,29 @@ public class Dashboard {
         title.setIconTextGap(12);
  
         header.add (title, BorderLayout.WEST);
+
+        // Username on the right of the header, also opens the account page
+        // Might be a replacement for the account button at the bottom?
+        JButton usernameButton = new JButton(username);
+        usernameButton.setUI(new BasicButtonUI());
+        usernameButton.setBackground(LIGHT_BLUE);
+        usernameButton.setForeground(DARK_TEXT);
+        usernameButton.setFont(new Font("SansSerif", Font.BOLD, 16));
+        usernameButton.setOpaque(true);
+        usernameButton.setBorder(BorderFactory.createEmptyBorder(8, 16, 8, 16));
+        usernameButton.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        usernameButton.getModel().addChangeListener(e -> usernameButton.setBackground(
+            usernameButton.getModel().isRollover() ? HOVER_BLUE : LIGHT_BLUE
+        ));
+        usernameButton.addActionListener(e -> {
+            AccountPage.showAccountPage(accounts, username);
+        });
+
+        // A wrapper centers the button vertically in the header
+        JPanel userPanel = new JPanel(new GridBagLayout());
+        userPanel.setOpaque(false);
+        userPanel.add(usernameButton);
+        header.add(userPanel, BorderLayout.EAST);
  
         // One column of buttons, top to bottom
         JPanel buttonPanel = new JPanel(new GridLayout(0, 3, 40, 12));
