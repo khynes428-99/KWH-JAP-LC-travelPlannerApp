@@ -1,4 +1,4 @@
-# Sprint 2 Restrospective
+# Sprint 2 Retrospective
 ## What Went Well
 - Good communication
 - Tasks were completed on time
