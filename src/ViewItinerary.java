@@ -1,11 +1,26 @@
-
 import java.awt.*;
 import java.io.IOException;
 import java.util.ArrayList;
 import javax.swing.*;
+import javax.swing.plaf.basic.BasicButtonUI;
 import javax.swing.table.DefaultTableModel;
 
 public class ViewItinerary {
+
+    // Same theme colors as travelplanner.java and Dashboard.java
+    // This is the last one I needed to do. I am free! FREE! FREEDOM! 
+    // I can see the light at the end of the horizon!
+    // HATSUNE MIKU?!?!?
+    private static final Color BACKGROUND = new Color(244, 249, 253);
+    private static final Color LIGHT_BLUE = new Color(173, 216, 230);
+    private static final Color HOVER_BLUE = new Color(145, 200, 222);
+    private static final Color BORDER_BLUE = new Color(180, 205, 220);
+    private static final Color DARK_TEXT = new Color(30, 55, 80);
+    // EVIL RED BUTTON RETURNS! EXTRA RED EDITION!
+    private static final Color RED = new Color(200, 60, 60);
+    // Dark, Darker, Yet Darker.
+    // Undertale Reference!
+    private static final Color HOVER_RED = new Color(170, 40, 40);
 
     public static void showItineraries(JFrame parent, String username) {
 
@@ -14,11 +29,23 @@ public class ViewItinerary {
         frame.setSize(850, 500);
         frame.setLocationRelativeTo(parent);
         frame.setLayout(new BorderLayout(10, 10));
+        frame.getContentPane().setBackground(BACKGROUND);
 
         // Header
         JLabel title = new JLabel("My Saved Itineraries");
-        title.setFont(new Font("SansSerif", Font.BOLD, 24));
-        title.setBorder(BorderFactory.createEmptyBorder(15, 15, 15, 15));
+        title.setFont(new Font("SansSerif", Font.BOLD, 28));
+        title.setForeground(DARK_TEXT);
+
+        // Light blue header with the logo, same as the dashboard
+        title.setOpaque(true);
+        title.setBackground(LIGHT_BLUE);
+        title.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
+
+        ImageIcon originalLogo = new ImageIcon("logo.png");
+        Image scaledLogo = originalLogo.getImage()
+            .getScaledInstance(48, 48, Image.SCALE_SMOOTH);
+        title.setIcon(new ImageIcon(scaledLogo));
+        title.setIconTextGap(12);
 
         // Table
         String[] columns = {
@@ -36,14 +63,28 @@ public class ViewItinerary {
         JTable table = new JTable(model);
         table.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         table.setRowHeight(25);
+        table.setFont(new Font("SansSerif", Font.PLAIN, 14));
+        table.setForeground(DARK_TEXT);
+        table.setGridColor(BORDER_BLUE);
+        table.setSelectionBackground(LIGHT_BLUE);
+        table.setSelectionForeground(DARK_TEXT);
+        table.getTableHeader().setFont(new Font("SansSerif", Font.BOLD, 14));
+        table.getTableHeader().setBackground(LIGHT_BLUE);
+        table.getTableHeader().setForeground(DARK_TEXT);
 
         JScrollPane scrollPane = new JScrollPane(table);
+        scrollPane.setBorder(BorderFactory.createLineBorder(BORDER_BLUE));
+        scrollPane.getViewport().setBackground(Color.WHITE);
 
         // Buttons
         JButton viewButton = new JButton("View");
+        styleButton(viewButton, LIGHT_BLUE, HOVER_BLUE, DARK_TEXT);
         JButton modifyButton = new JButton("Modify");
+        styleButton(modifyButton, LIGHT_BLUE, HOVER_BLUE, DARK_TEXT);
         JButton deleteButton = new JButton("Delete");
+        styleButton(deleteButton, RED, HOVER_RED, Color.WHITE);
         JButton refreshButton = new JButton("Refresh");
+        styleButton(refreshButton, LIGHT_BLUE, HOVER_BLUE, DARK_TEXT);
 
         JPanel buttonPanel = new JPanel(
                 new FlowLayout(FlowLayout.RIGHT));
@@ -180,6 +221,9 @@ public class ViewItinerary {
         // Refresh button
         refreshButton.addActionListener(e -> loadData.run());
 
+        // See-through panel, so the background color shows
+        buttonPanel.setOpaque(false);
+
         frame.add(title, BorderLayout.NORTH);
         frame.add(scrollPane, BorderLayout.CENTER);
         frame.add(buttonPanel, BorderLayout.SOUTH);
@@ -193,5 +237,20 @@ public class ViewItinerary {
         return value == null || value.isEmpty()
                 ? "None" : value;
     }
-}
 
+    // Same button style as the other windows, with its own colors
+    private static void styleButton(JButton button, Color normal,
+                                    Color hover, Color text) {
+        button.setUI(new BasicButtonUI());
+        button.setBackground(normal);
+        button.setForeground(text);
+        button.setFont(new Font("SansSerif", Font.BOLD, 14));
+        button.setOpaque(true);
+        button.setBorder(BorderFactory.createEmptyBorder(12, 24, 12, 24));
+        button.setCursor(new Cursor(Cursor.HAND_CURSOR));
+
+        button.getModel().addChangeListener(e -> button.setBackground(
+            button.getModel().isRollover() ? hover : normal
+        ));
+    }
+}
